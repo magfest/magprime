@@ -1,0 +1,22 @@
+{% extends 'uber/templates/emails/hotel/confirmation_uploaded.html' %}
+
+{% block changes_info %}
+<p>
+  If you need to change your dates of stay, you must do this
+  <a href="{{ room_url }}" target="_blank">within the MAGFest system</a>,
+  and you can continue to add other occupants to your room by creating a Roommate Group.
+  If you want to call the hotel to discuss any special requests with them (such as a crib
+  request, etc.), you can do so starting now but you cannot change your room type at all.
+  If you are staying at the Gaylord National and want to be in an attendee room grouping
+  (friends' rooms placed near each other), the information as to how to request that is
+  <a href="https://super.magfest.org/attend/hotel-info/" target="_blank">on our website</a>.
+</p>
+{% endblock %}
+
+{% block closing %}
+<p>
+  If you have any questions about this message, please reach out at
+  <a href="mailto:hotel-support@magfest.org">hotel-support@magfest.org</a> and we look forward
+  to seeing you in {{ c.EPOCH|datetime_local("%B") }}!
+</p>
+{% endblock %}
