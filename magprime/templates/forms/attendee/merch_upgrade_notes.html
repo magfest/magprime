@@ -1,0 +1,10 @@
+{% extends 'uber/templates/forms/attendee/merch_upgrade_notes.html' %}
+
+{# Moving off the Deejay Tier drops the Swadge add-on and credits it on the receipt. The packs that include a
+   Swadge match swadge_packs in badge_extras.html. #}
+{% block add_on_notes %}
+{% if attendee.swadge_addon and attendee.amount_extra == c.SUPPORTER_LEVEL %}
+{% set swadge_levels = [c.SEASON_LEVEL] + ([c.BONUS_LEVEL] if c.BONUS_LEVEL and c.BONUS_LEVEL in c.DONATION_TIERS else []) %}
+<div x-show="{{ swadge_levels|tojson }}.includes(Number(amount_extra))">Your Swadge add-on is credited back, since this pack includes a Swadge.</div>
+{% endif %}
+{% endblock %}
