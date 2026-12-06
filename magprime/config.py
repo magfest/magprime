@@ -21,6 +21,20 @@ class ExtraConfig:
         return config['season_events']
     
     @property
+    def SWADGE_PACK_LEVELS(self):
+        """Return the prices of the merch packs that include a Swadge, lowest first."""
+        # A bonus_level of 0 is off; without the check, 0 would name the "No thanks" option as a Swadge pack.
+        levels = [self.SEASON_LEVEL]
+        if self.BONUS_LEVEL and self.BONUS_LEVEL in self.DONATION_TIERS:
+            levels.append(self.BONUS_LEVEL)
+        return sorted(levels)
+
+    @property
+    def SWADGE_PACKS(self):
+        """Return the Swadge packs as attendee copy, e.g. "Second Chance and the Hero of Rhyme"."""
+        return ' and the '.join(self.DONATION_TIERS[price] for price in self.SWADGE_PACK_LEVELS)
+
+    @property
     def SUPERSTAR_MINIMUM(self):
         return list(c.SUPERSTAR_DONATIONS.keys())[1]
     
