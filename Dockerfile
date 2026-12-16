@@ -1,4 +1,4 @@
-FROM ghcr.io/magfest/ubersystem:main
+FROM ghcr.io/magfest/ubersystem:super2026
 ENV uber_plugins=["magprime"]
 
 # install plugins
